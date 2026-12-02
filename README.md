@@ -80,3 +80,6 @@ SELECT post_id FROM posts ORDER BY embedding <=> $1 LIMIT 10;
 ```
 
 Wire each into `async keywordSearch(query)` and `async semanticSearch(query)` returning ranked `post_id` lists, then run your exact same metric code. The metrics do not change, only where the ranked lists come from.
+## Results and Interpretation
+
+Semantic search performs better overall, with an MRR of 0.67 compared to keyword search's 0.30, and Recall@10 of 1.00 compared to 0.60. Keyword search wins on “redis or memcached for caching” and “sql or nosql for a new product,” because these queries contain direct technical terms. Semantic search wins on the other eight queries, especially questions that describe problems or use different wording. It understands the meaning of a query instead of relying only on exact word matches. A team should still keep keyword search because it can rank exact technical terms highly, and combining both systems may give users better search results.
