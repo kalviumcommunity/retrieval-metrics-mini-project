@@ -80,3 +80,5 @@ SELECT post_id FROM posts ORDER BY embedding <=> $1 LIMIT 10;
 ```
 
 Wire each into `async keywordSearch(query)` and `async semanticSearch(query)` returning ranked `post_id` lists, then run your exact same metric code. The metrics do not change, only where the ranked lists come from.
+## Assignment Submission
+Implemented MRR and Recall@10 evaluation for keyword and semantic search.
